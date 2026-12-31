@@ -174,6 +174,28 @@
             android:max="60"
             android:progress="30" />
 
+        <!-- ===== 左转 / 右转 (主屏飞行操作: 按住压坡±20°, 松手回中) ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp">
+
+            <Button
+                android:id="@+id/btnLeft"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="◀ 左转" />
+
+            <Button
+                android:id="@+id/btnRight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="右转 ▶" />
+        </LinearLayout>
+
         <!-- ===== 压坡 ===== -->
         <LinearLayout
             android:id="@+id/secBank"

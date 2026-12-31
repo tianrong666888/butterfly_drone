@@ -78,6 +78,7 @@ public class MainActivity extends Activity implements TcpClient.Listener {
     private Button btnRecord, btnLogs;
     private TextView tvLog;
     private Button btnAdvanced;                 // "⚙ 高级" 开关
+    private Button btnLeft, btnRight;           // 左转/右转 (按住压坡±20°, 松手回中)
     private boolean advOpen = false;
     /** 高级调参区视图: 收起时全部隐藏 (操作简化) */
     private final int[] ADV_IDS = {
@@ -144,6 +145,8 @@ public class MainActivity extends Activity implements TcpClient.Listener {
         btnConnect = (Button) findViewById(R.id.btnConnect);
         btnWifiSettings = (Button) findViewById(R.id.btnWifiSettings);
         btnAdvanced = (Button) findViewById(R.id.btnAdvanced);
+        btnLeft = (Button) findViewById(R.id.btnLeft);
+        btnRight = (Button) findViewById(R.id.btnRight);
         btnStart = (Button) findViewById(R.id.btnStart);
         btnStop = (Button) findViewById(R.id.btnStop);
         lblAmp = (TextView) findViewById(R.id.lblAmp);
@@ -202,6 +205,26 @@ public class MainActivity extends Activity implements TcpClient.Listener {
         }
         btnAdvanced.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { toggleAdvanced(); }
+        });
+        // 左转/右转: 按住 = 压坡 ∓20°, 松手/滑出 = 回中 (与 trim 左-右+ 同向约定;
+        // 正压坡=右倾=右转, 由 rollErr=roll-rollSetDeg 与 ROLL_STAB_GAIN 符号链确认)
+        btnLeft.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(View v, android.view.MotionEvent e) {
+                int a = e.getAction();
+                if (a == android.view.MotionEvent.ACTION_DOWN) send("{\"c\":\"bank\",\"deg\":-20.0}");
+                else if (a == android.view.MotionEvent.ACTION_UP || a == android.view.MotionEvent.ACTION_CANCEL)
+                    send("{\"c\":\"bank\",\"center\":1}");
+                return false;
+            }
+        });
+        btnRight.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(View v, android.view.MotionEvent e) {
+                int a = e.getAction();
+                if (a == android.view.MotionEvent.ACTION_DOWN) send("{\"c\":\"bank\",\"deg\":20.0}");
+                else if (a == android.view.MotionEvent.ACTION_UP || a == android.view.MotionEvent.ACTION_CANCEL)
+                    send("{\"c\":\"bank\",\"center\":1}");
+                return false;
+            }
         });
         btnConnect.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { onConnectClicked(); }
