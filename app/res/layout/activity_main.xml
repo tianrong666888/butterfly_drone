@@ -65,6 +65,7 @@
             android:textColor="#666666" />
 
         <LinearLayout
+            android:id="@+id/secIpPort"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -107,6 +108,13 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="WiFi设置" />
+
+            <Button
+                android:id="@+id/btnAdvanced"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="⚙ 高级" />
         </LinearLayout>
 
         <!-- ===== 启动 / 停止 ===== -->
@@ -168,6 +176,7 @@
 
         <!-- ===== 压坡 ===== -->
         <LinearLayout
+            android:id="@+id/secBank"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -198,6 +207,7 @@
 
         <!-- ===== 配平 ===== -->
         <TextView
+            android:id="@+id/lblTrim"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -235,6 +245,7 @@
 
         <!-- ===== 任务 ===== -->
         <LinearLayout
+            android:id="@+id/secMission"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -344,7 +355,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="遥测Hz(5-50): " />
+                    android:text="遥测Hz(5-100): " />
 
                 <EditText
                     android:id="@+id/etTelHz"

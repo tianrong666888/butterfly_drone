@@ -77,6 +77,16 @@ public class MainActivity extends Activity implements TcpClient.Listener {
     private TextView tvMissionName, tvVz, tvLink, tvExtra;
     private Button btnRecord, btnLogs;
     private TextView tvLog;
+    private Button btnAdvanced;                 // "⚙ 高级" 开关
+    private boolean advOpen = false;
+    /** 高级调参区视图: 收起时全部隐藏 (操作简化) */
+    private final int[] ADV_IDS = {
+            R.id.secIpPort, R.id.btnWifiSettings,
+            R.id.lblAmp, R.id.sbAmp,
+            R.id.secBank,
+            R.id.lblTrim, R.id.btnTrimL, R.id.btnTrimC, R.id.btnTrimR,
+            R.id.secMission, R.id.btnServoToggle, R.id.pnlServo
+    };
 
     // ===== 状态 =====
     private ConnectivityManager cm;
@@ -133,6 +143,7 @@ public class MainActivity extends Activity implements TcpClient.Listener {
         etPort = (EditText) findViewById(R.id.etPort);
         btnConnect = (Button) findViewById(R.id.btnConnect);
         btnWifiSettings = (Button) findViewById(R.id.btnWifiSettings);
+        btnAdvanced = (Button) findViewById(R.id.btnAdvanced);
         btnStart = (Button) findViewById(R.id.btnStart);
         btnStop = (Button) findViewById(R.id.btnStop);
         lblAmp = (TextView) findViewById(R.id.lblAmp);
@@ -172,7 +183,26 @@ public class MainActivity extends Activity implements TcpClient.Listener {
         tvLog = (TextView) findViewById(R.id.tvLog);
     }
 
+    /** 操作简化: 主屏只保留 连接/启停/速度/记录; 调参与设置收进"高级"区 */
+    private void toggleAdvanced() {
+        advOpen = !advOpen;
+        int vis = advOpen ? View.VISIBLE : View.GONE;
+        for (int id : ADV_IDS) {
+            View v = findViewById(id);
+            if (v != null) v.setVisibility(vis);
+        }
+        btnAdvanced.setText(advOpen ? "⚙ 收起" : "⚙ 高级");
+    }
+
     private void setupListeners() {
+        // 高级调参区默认收起
+        for (int id : ADV_IDS) {
+            View av = findViewById(id);
+            if (av != null) av.setVisibility(View.GONE);
+        }
+        btnAdvanced.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { toggleAdvanced(); }
+        });
         btnConnect.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { onConnectClicked(); }
         });
